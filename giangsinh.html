@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Merry Christmas 3D</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at center, #102542 0%, #030711 85%);
+      overflow: hidden;
+      font-family: system-ui, -apple-system, sans-serif;
+      color: #fff;
+      user-select: none;
+    }
+    canvas {
+      display: block;
+      cursor: grab;
+    }
+    canvas:active { cursor: grabbing; }
+
+    .ui-top {
+      position: fixed;
+      top: 20px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      pointer-events: none;
+      z-index: 5;
+    }
+    .ui-top h1 {
+      font-size: 1.75rem;
+      letter-spacing: 1px;
+      text-shadow: 0 0 18px rgba(255, 215, 100, 0.85);
+    }
+    .ui-top p {
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      margin-top: 4px;
+    }
+
+    .btn-gift {
+      position: fixed;
+      bottom: 26px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 12px 26px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #fff;
+      background: linear-gradient(135deg, #e63946, #ff758f);
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 6px 24px rgba(230, 57, 70, 0.55);
+      transition: transform 0.2s;
+      z-index: 6;
+    }
+    .btn-gift:hover { transform: translateX(-50%) scale(1.06); }
+
+    .card-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 20;
+    }
+    .card-overlay.show { display: flex; }
+    .card {
+      background: #fff9f5;
+      color: #2b2d42;
+      max-width: 390px;
+      width: 100%;
+      padding: 28px 24px;
+      border-radius: 18px;
+      text-align: center;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+      animation: popIn 0.3s ease;
+    }
+    .card h2 { color: #d62828; margin-bottom: 12px; font-size: 1.35rem; }
+    .card p { line-height: 1.65; font-size: 0.98rem; margin-bottom: 20px; }
+    .card button {
+      padding: 9px 22px;
+      border: none;
+      border-radius: 8px;
+      background: #2b2d42;
+      color: #fff;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.85); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <div class="ui-top">
+    <h1>Merry Christmas 🎄</h1>
+    <p>Vuốt hoặc kéo chuột để xoay cây thông 3D</p>
+  </div>
+
+  <canvas id="scene"></canvas>
+
+  <button class="btn-gift" onclick="document.getElementById('overlay').classList.add('show')">
+    🎁 Mở lời chúc Giáng sinh
+  </button>
+
+  <div class="card-overlay" id="overlay" onclick="if(event.target.id==='overlay') this.classList.remove('show')">
+    <div class="card">
+      <h2>Gửi tất cả các bạn ✨</h2>
+      <p>
+        Chúc tất cả các bạn một mùa Giáng sinh thật ấm áp, tràn ngập tiếng cười và niềm vui!
+        Cảm ơn mọi người vì đã luôn đồng hành, gắn bó và tạo nên thật nhiều kỷ niệm đáng nhớ cùng nhau.
+        Chúc cả nhà mình luôn khỏe mạnh, học tập thật tốt và gặp nhiều may mắn trong năm mới nhé! ❄️🎄
+      </p>
+      <button onclick="document.getElementById('overlay').classList.remove('show')">Đóng thiệp</button>
+    </div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('scene');
+    const ctx = canvas.getContext('2d');
+    let width, height;
+
+    function resize() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    const particles = [];
+    const snow = [];
+    const greens = ['#0f5132', '#198754', '#20c997', '#2b9348', '#55a630'];
+    const ornamentColors = ['#ff595e', '#ffca3a', '#4cc9f0', '#ff924c', '#ffffff'];
+
+    // 1. Tán lá cây thông 5 tầng rõ rệt
+    const tiers = 5;
+    for (let t = 0; t < tiers; t++) {
+      const tierStart = t / tiers;
+      const tierEnd = (t + 1) / tiers;
+      const count = 260 + t * 65;
+
+      for (let i = 0; i < count; i++) {
+        const localProgress = Math.random();
+        const globalProgress = tierStart + localProgress * (tierEnd - tierStart) * 1.15;
+        const maxRadius = (tierStart * 110) + localProgress * (55 + t * 14);
+        const radius = maxRadius * (0.35 + 0.65 * Math.sqrt(Math.random()));
+        const angle = Math.random() * Math.PI * 2;
+        const y = (globalProgress - 0.52) * 350;
+
+        particles.push({
+          x: Math.cos(angle) * radius,
+          y: y,
+          z: Math.sin(angle) * radius,
+          size: 2.1 + Math.random() * 1.1,
+          color: greens[Math.floor(Math.random() * greens.length)],
+          glow: false,
+          blinkOffset: Math.random() * Math.PI * 2
+        });
+      }
+    }
+
+    // 2. Dải ruy băng ánh sáng vàng xoắn ốc quanh tán cây
+    const ribbonPoints = 320;
+    for (let i = 0; i < ribbonPoints; i++) {
+      const p = i / ribbonPoints;
+      const angle = p * Math.PI * 10;
+      const radius = p * 165 + 6;
+      const y = (p - 0.5) * 350;
+
+      particles.push({
+        x: Math.cos(angle) * radius,
+        y: y,
+        z: Math.sin(angle) * radius,
+        size: 2.8,
+        color: '#ffd166',
+        glow: true,
+        blinkOffset: i * 0.1
+      });
+    }
+
+    // 3. Quả châu trang trí nhiều màu
+    for (let i = 0; i < 85; i++) {
+      const p = 0.1 + Math.random() * 0.88;
+      const angle = Math.random() * Math.PI * 2;
+      const radius = p * 162 + 3;
+      const y = (p - 0.5) * 350;
+
+      particles.push({
+        x: Math.cos(angle) * radius,
+        y: y,
+        z: Math.sin(angle) * radius,
+        size: 4.2,
+        color: ornamentColors[Math.floor(Math.random() * ornamentColors.length)],
+        glow: true,
+        blinkOffset: Math.random() * Math.PI * 2
+      });
+    }
+
+    // 4. Thân cây 3D
+    for (let i = 0; i < 160; i++) {
+      const angle = Math.random() * Math.PI * 2;
+      const radius = Math.random() * 22;
+      const y = 175 + Math.random() * 52;
+      particles.push({
+        x: Math.cos(angle) * radius,
+        y: y,
+        z: Math.sin(angle) * radius,
+        size: 2.4,
+        color: '#6f4518',
+        glow: false,
+        blinkOffset: 0
+      });
+    }
+
+    // 5. Tuyết nền 3D
+    for (let i = 0; i < 150; i++) {
+      snow.push({
+        x: (Math.random() - 0.5) * 900,
+        y: (Math.random() - 0.5) * 700,
+        z: (Math.random() - 0.5) * 600,
+        speed: 0.6 + Math.random() * 1.1,
+        size: 1.2 + Math.random() * 2
+      });
+    }
+
+    let rotationY = 0;
+    let autoSpeed = 0.01;
+    let isDragging = false;
+    let lastX = 0;
+
+    canvas.addEventListener('pointerdown', (e) => {
+      isDragging = true;
+      lastX = e.clientX;
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (!isDragging) return;
+      rotationY += (e.clientX - lastX) * 0.008;
+      lastX = e.clientX;
+    });
+    window.addEventListener('pointerup', () => { isDragging = false; });
+
+    function drawStar(cx, cy, spikes, outerR, innerR) {
+      let rot = (Math.PI / 2) * 3;
+      let step = Math.PI / spikes;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy - outerR);
+      for (let i = 0; i < spikes; i++) {
+        ctx.lineTo(cx + Math.cos(rot) * outerR, cy + Math.sin(rot) * outerR);
+        rot += step;
+        ctx.lineTo(cx + Math.cos(rot) * innerR, cy + Math.sin(rot) * innerR);
+        rot += step;
+      }
+      ctx.closePath();
+      ctx.fillStyle = '#ffd43b';
+      ctx.shadowColor = '#ffd43b';
+      ctx.shadowBlur = 22;
+      ctx.fill();
+      ctx.shadowBlur = 0;
+    }
+
+    function animate(time) {
+      ctx.clearRect(0, 0, width, height);
+      if (!isDragging) rotationY += autoSpeed;
+
+      const fov = 460;
+      const centerX = width / 2;
+      const centerY = height / 2 - 12;
+      const cos = Math.cos(rotationY);
+      const sin = Math.sin(rotationY);
+
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.75)';
+      snow.forEach(s => {
+        s.y += s.speed;
+        if (s.y > 350) s.y = -350;
+        const scale = fov / (fov + s.z + 250);
+        if (scale > 0) {
+          ctx.beginPath();
+          ctx.arc(centerX + s.x * scale, centerY + s.y * scale, s.size * scale, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      });
+
+      const projected = particles.map(p => {
+        const rx = p.x * cos - p.z * sin;
+        const rz = p.z * cos + p.x * sin;
+        const scale = fov / (fov + rz + 290);
+        return {
+          x2d: centerX + rx * scale,
+          y2d: centerY + p.y * scale,
+          z: rz,
+          scale: scale,
+          particle: p
+        };
+      }).sort((a, b) => b.z - a.z);
+
+      projected.forEach(item => {
+        if (item.scale <= 0) return;
+        const p = item.particle;
+        const pulse = p.glow ? (0.75 + 0.3 * Math.sin(time * 0.005 + p.blinkOffset)) : 1;
+
+        ctx.beginPath();
+        ctx.arc(item.x2d, item.y2d, p.size * item.scale * pulse, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+
+        if (p.glow && item.z < 0) {
+          ctx.shadowColor = p.color;
+          ctx.shadowBlur = 8;
+        } else {
+          ctx.shadowBlur = 0;
+        }
+        ctx.fill();
+      });
+      ctx.shadowBlur = 0;
+
+      const starScale = fov / (fov + 290);
+      drawStar(centerX, centerY - 188 * starScale, 5, 17 * starScale, 8 * starScale);
+
+      requestAnimationFrame(animate);
+    }
+
+    requestAnimationFrame(animate);
+  </script>
+</body>
+</html>
