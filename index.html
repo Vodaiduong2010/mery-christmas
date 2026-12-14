@@ -13,126 +13,50 @@
       color: #fff;
       user-select: none;
     }
-    canvas {
-      display: block;
-      cursor: grab;
-    }
+    canvas { display: block; cursor: grab; }
     canvas:active { cursor: grabbing; }
-
     .ui-top {
-      position: fixed;
-      top: 18px;
-      left: 0;
-      right: 0;
-      text-align: center;
-      pointer-events: none;
-      z-index: 5;
+      position: fixed; top: 16px; left: 0; right: 0;
+      text-align: center; pointer-events: none; z-index: 5;
     }
-    .ui-top h1 {
-      font-size: 1.7rem;
-      letter-spacing: 1px;
-      text-shadow: 0 0 18px rgba(255, 215, 100, 0.85);
-    }
-    .ui-top p {
-      font-size: 0.85rem;
-      color: #cbd5e1;
-      margin-top: 4px;
-    }
-
-    /* Nút bật/tắt nhạc góc trên bên phải */
+    .ui-top h1 { font-size: 1.7rem; text-shadow: 0 0 18px rgba(255, 215, 100, 0.85); }
+    .ui-top p { font-size: 0.85rem; color: #cbd5e1; margin-top: 4px; }
     .btn-music {
-      position: fixed;
-      top: 18px;
-      right: 18px;
-      padding: 8px 15px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: #fff;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      backdrop-filter: blur(6px);
-      border-radius: 999px;
-      cursor: pointer;
-      z-index: 10;
-      transition: background 0.2s, transform 0.2s;
-    }
-    .btn-music:hover {
-      background: rgba(255, 255, 255, 0.25);
-      transform: scale(1.04);
+      position: fixed; top: 76px; left: 50%; transform: translateX(-50%);
+      padding: 9px 18px; font-size: 0.88rem; font-weight: 600; color: #fff;
+      background: rgba(255, 255, 255, 0.18); border: 1px solid rgba(255, 255, 255, 0.35);
+      backdrop-filter: blur(6px); border-radius: 999px; cursor: pointer; z-index: 10;
+      white-space: nowrap; transition: 0.2s;
     }
     .btn-music.playing {
-      background: rgba(230, 57, 70, 0.75);
-      border-color: #ff758f;
+      background: rgba(230, 57, 70, 0.85); border-color: #ff8fa3;
+      box-shadow: 0 0 15px rgba(230, 57, 70, 0.5);
     }
-
     .btn-gift {
-      position: fixed;
-      bottom: 26px;
-      left: 50%;
-      transform: translateX(-50%);
-      padding: 12px 26px;
-      font-size: 1rem;
-      font-weight: 600;
-      color: #fff;
+      position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%);
+      padding: 12px 26px; font-size: 1rem; font-weight: 600; color: #fff;
       background: linear-gradient(135deg, #e63946, #ff758f);
-      border: none;
-      border-radius: 999px;
-      cursor: pointer;
-      box-shadow: 0 6px 24px rgba(230, 57, 70, 0.55);
-      transition: transform 0.2s;
-      z-index: 6;
+      border: none; border-radius: 999px; cursor: pointer;
+      box-shadow: 0 6px 24px rgba(230, 57, 70, 0.55); z-index: 6; white-space: nowrap;
     }
-    .btn-gift:hover { transform: translateX(-50%) scale(1.06); }
-
     .card-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.72);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      z-index: 20;
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72);
+      display: none; align-items: center; justify-content: center; padding: 20px; z-index: 20;
     }
     .card-overlay.show { display: flex; }
     .card {
-      background: #fff9f5;
-      color: #2b2d42;
-      max-width: 390px;
-      width: 100%;
-      padding: 28px 24px;
-      border-radius: 18px;
-      text-align: center;
-      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
-      animation: popIn 0.3s ease;
+      background: #fff9f5; color: #2b2d42; max-width: 390px; width: 100%;
+      padding: 28px 24px; border-radius: 18px; text-align: center;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5); animation: popIn 0.3s ease;
     }
     .card h2 { color: #d62828; margin-bottom: 12px; font-size: 1.35rem; }
     .card p { line-height: 1.65; font-size: 0.98rem; margin-bottom: 20px; }
     .card button {
-      padding: 9px 22px;
-      border: none;
-      border-radius: 8px;
-      background: #2b2d42;
-      color: #fff;
-      font-weight: 500;
-      cursor: pointer;
+      padding: 9px 22px; border: none; border-radius: 8px;
+      background: #2b2d42; color: #fff; font-weight: 500; cursor: pointer;
     }
-
-    /* Ẩn khung video YouTube phát nhạc nền */
-    #yt-player-wrap {
-      position: fixed;
-      width: 1px;
-      height: 1px;
-      opacity: 0.01;
-      pointer-events: none;
-      bottom: 0;
-      left: 0;
-    }
-
-    @keyframes popIn {
-      from { opacity: 0; transform: scale(0.85); }
-      to { opacity: 1; transform: scale(1); }
-    }
+    #yt-wrap { position: fixed; top: -300px; left: -300px; width: 200px; height: 200px; pointer-events: none; }
+    @keyframes popIn { from { opacity: 0; transform: scale(0.85); } to { opacity: 1; transform: scale(1); } }
   </style>
 </head>
 <body>
@@ -140,20 +64,15 @@
     <h1>Merry Christmas 🎄</h1>
     <p>Vuốt hoặc kéo chuột để xoay cây thông 3D</p>
   </div>
-
   <button class="btn-music" id="musicBtn" onclick="toggleMusic()">🎵 Bật nhạc: chờ chút...</button>
-
   <canvas id="scene"></canvas>
-
-  <button class="btn-gift" onclick="openCard()">
-    🎁 Mở lời chúc Giáng sinh
-  </button>
+  <button class="btn-gift" onclick="openCard()">🎁 Mở lời chúc Giáng sinh</button>
 
   <div class="card-overlay" id="overlay" onclick="if(event.target.id==='overlay') this.classList.remove('show')">
     <div class="card">
       <h2>Gửi tất cả các bạn ✨</h2>
       <p>
-        OCEAN Chúc tất cả các bạn một mùa Giáng sinh thật ấm áp, tràn ngập tiếng cười và niềm vui!
+        Chúc tất cả các bạn một mùa Giáng sinh thật ấm áp, tràn ngập tiếng cười và niềm vui!
         Cảm ơn mọi người vì đã luôn đồng hành, gắn bó và tạo nên thật nhiều kỷ niệm đáng nhớ cùng nhau.
         Chúc cả nhà mình luôn khỏe mạnh, học tập thật tốt và gặp nhiều may mắn trong năm mới nhé! ❄️🎄
       </p>
@@ -161,35 +80,25 @@
     </div>
   </div>
 
-  <div id="yt-player-wrap">
-    <div id="player"></div>
-  </div>
+  <div id="yt-wrap"><div id="player"></div></div>
 
-  <!-- Tích hợp YouTube IFrame API phát bài "chờ chút..." - CONGB -->
   <script src="https://youtube.com"></script>
   <script>
-    let player;
-    let isPlaying = false;
+    let player, isPlaying = false, isReady = false;
     const musicBtn = document.getElementById('musicBtn');
 
     function onYouTubeIframeAPIReady() {
       player = new YT.Player('player', {
-        height: '1',
-        width: '1',
-        videoId: 'GczyPW3vbrc', // CONGB - chờ chút...
-        playerVars: {
-          autoplay: 0,
-          loop: 1,
-          playlist: 'GczyPW3vbrc',
-          controls: 0
-        },
+        height: '200', width: '200', videoId: 'GczyPW3vbrc',
+        playerVars: { autoplay: 0, loop: 1, playlist: 'GczyPW3vbrc', controls: 0, playsinline: 1 },
         events: {
-          onStateChange: function (event) {
-            if (event.data === YT.PlayerState.PLAYING) {
+          onReady: () => { isReady = true; },
+          onStateChange: (e) => {
+            if (e.data === 1) {
               isPlaying = true;
               musicBtn.textContent = '🔊 Đang phát: chờ chút...';
               musicBtn.classList.add('playing');
-            } else if (event.data === YT.PlayerState.PAUSED) {
+            } else if (e.data === 2 || e.data === 0) {
               isPlaying = false;
               musicBtn.textContent = '🎵 Bật nhạc: chờ chút...';
               musicBtn.classList.remove('playing');
@@ -200,219 +109,95 @@
     }
 
     function toggleMusic() {
-      if (!player || typeof player.playVideo !== 'function') return;
-      if (isPlaying) {
-        player.pauseVideo();
-      } else {
-        player.playVideo();
-      }
+      if (!isReady || !player) { musicBtn.textContent = '⏳ Đang tải nhạc, bấm lại nhé...'; return; }
+      if (isPlaying) { player.pauseVideo(); }
+      else { player.unMute(); player.setVolume(100); player.playVideo(); }
     }
 
     function openCard() {
       document.getElementById('overlay').classList.add('show');
-      if (!isPlaying && player && typeof player.playVideo === 'function') {
-        player.playVideo();
-      }
+      if (isReady && !isPlaying && player) { player.unMute(); player.setVolume(100); player.playVideo(); }
     }
 
-    // --- CODE CÂY THÔNG NOEL 3D ---
-    const canvas = document.getElementById('scene');
-    const ctx = canvas.getContext('2d');
+    const canvas = document.getElementById('scene'), ctx = canvas.getContext('2d');
     let width, height;
+    function resize() { width = canvas.width = window.innerWidth; height = canvas.height = window.innerHeight; }
+    window.addEventListener('resize', resize); resize();
 
-    function resize() {
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
-    }
-    window.addEventListener('resize', resize);
-    resize();
-
-    const particles = [];
-    const snow = [];
+    const particles = [], snow = [];
     const greens = ['#0f5132', '#198754', '#20c997', '#2b9348', '#55a630'];
-    const ornamentColors = ['#ff595e', '#ffca3a', '#4cc9f0', '#ff924c', '#ffffff'];
+    const ornaments = ['#ff595e', '#ffca3a', '#4cc9f0', '#ff924c', '#ffffff'];
 
-    const tiers = 5;
-    for (let t = 0; t < tiers; t++) {
-      const tierStart = t / tiers;
-      const tierEnd = (t + 1) / tiers;
-      const count = 260 + t * 65;
-
+    for (let t = 0; t < 5; t++) {
+      const s = t / 5, e = (t + 1) / 5, count = 260 + t * 65;
       for (let i = 0; i < count; i++) {
-        const localProgress = Math.random();
-        const globalProgress = tierStart + localProgress * (tierEnd - tierStart) * 1.15;
-        const maxRadius = (tierStart * 110) + localProgress * (55 + t * 14);
-        const radius = maxRadius * (0.35 + 0.65 * Math.sqrt(Math.random()));
-        const angle = Math.random() * Math.PI * 2;
-        const y = (globalProgress - 0.52) * 350;
-
-        particles.push({
-          x: Math.cos(angle) * radius,
-          y: y,
-          z: Math.sin(angle) * radius,
-          size: 2.1 + Math.random() * 1.1,
-          color: greens[Math.floor(Math.random() * greens.length)],
-          glow: false,
-          blinkOffset: Math.random() * Math.PI * 2
-        });
+        const lp = Math.random(), gp = s + lp * (e - s) * 1.15;
+        const r = ((s * 110) + lp * (55 + t * 14)) * (0.35 + 0.65 * Math.sqrt(Math.random()));
+        const a = Math.random() * Math.PI * 2;
+        particles.push({ x: Math.cos(a)*r, y: (gp - 0.52)*350, z: Math.sin(a)*r, size: 2.1 + Math.random()*1.1, color: greens[Math.floor(Math.random()*5)], glow: false, off: 0 });
       }
     }
-
-    const ribbonPoints = 320;
-    for (let i = 0; i < ribbonPoints; i++) {
-      const p = i / ribbonPoints;
-      const angle = p * Math.PI * 10;
-      const radius = p * 165 + 6;
-      const y = (p - 0.5) * 350;
-
-      particles.push({
-        x: Math.cos(angle) * radius,
-        y: y,
-        z: Math.sin(angle) * radius,
-        size: 2.8,
-        color: '#ffd166',
-        glow: true,
-        blinkOffset: i * 0.1
-      });
+    for (let i = 0; i < 320; i++) {
+      const p = i / 320, a = p * Math.PI * 10, r = p * 165 + 6;
+      particles.push({ x: Math.cos(a)*r, y: (p - 0.5)*350, z: Math.sin(a)*r, size: 2.8, color: '#ffd166', glow: true, off: i * 0.1 });
     }
-
     for (let i = 0; i < 85; i++) {
-      const p = 0.1 + Math.random() * 0.88;
-      const angle = Math.random() * Math.PI * 2;
-      const radius = p * 162 + 3;
-      const y = (p - 0.5) * 350;
-
-      particles.push({
-        x: Math.cos(angle) * radius,
-        y: y,
-        z: Math.sin(angle) * radius,
-        size: 4.2,
-        color: ornamentColors[Math.floor(Math.random() * ornamentColors.length)],
-        glow: true,
-        blinkOffset: Math.random() * Math.PI * 2
-      });
+      const p = 0.1 + Math.random()*0.88, a = Math.random()*Math.PI*2, r = p * 162 + 3;
+      particles.push({ x: Math.cos(a)*r, y: (p - 0.5)*350, z: Math.sin(a)*r, size: 4.2, color: ornaments[Math.floor(Math.random()*5)], glow: true, off: Math.random()*6.28 });
     }
-
     for (let i = 0; i < 160; i++) {
-      const angle = Math.random() * Math.PI * 2;
-      const radius = Math.random() * 22;
-      const y = 175 + Math.random() * 52;
-      particles.push({
-        x: Math.cos(angle) * radius,
-        y: y,
-        z: Math.sin(angle) * radius,
-        size: 2.4,
-        color: '#6f4518',
-        glow: false,
-        blinkOffset: 0
-      });
+      const a = Math.random()*Math.PI*2, r = Math.random()*22;
+      particles.push({ x: Math.cos(a)*r, y: 175 + Math.random()*52, z: Math.sin(a)*r, size: 2.4, color: '#6f4518', glow: false, off: 0 });
     }
-
     for (let i = 0; i < 150; i++) {
-      snow.push({
-        x: (Math.random() - 0.5) * 900,
-        y: (Math.random() - 0.5) * 700,
-        z: (Math.random() - 0.5) * 600,
-        speed: 0.6 + Math.random() * 1.1,
-        size: 1.2 + Math.random() * 2
-      });
+      snow.push({ x: (Math.random()-0.5)*900, y: (Math.random()-0.5)*700, z: (Math.random()-0.5)*600, sp: 0.6 + Math.random()*1.1, sz: 1.2 + Math.random()*2 });
     }
 
-    let rotationY = 0;
-    let autoSpeed = 0.01;
-    let isDragging = false;
-    let lastX = 0;
+    let rotY = 0, drag = false, lastX = 0;
+    canvas.addEventListener('pointerdown', e => { drag = true; lastX = e.clientX; });
+    window.addEventListener('pointermove', e => { if (drag) { rotY += (e.clientX - lastX)*0.008; lastX = e.clientX; } });
+    window.addEventListener('pointerup', () => drag = false);
 
-    canvas.addEventListener('pointerdown', (e) => {
-      isDragging = true;
-      lastX = e.clientX;
-    });
-    window.addEventListener('pointermove', (e) => {
-      if (!isDragging) return;
-      rotationY += (e.clientX - lastX) * 0.008;
-      lastX = e.clientX;
-    });
-    window.addEventListener('pointerup', () => { isDragging = false; });
-
-    function drawStar(cx, cy, spikes, outerR, innerR) {
-      let rot = (Math.PI / 2) * 3;
-      let step = Math.PI / spikes;
-      ctx.beginPath();
-      ctx.moveTo(cx, cy - outerR);
-      for (let i = 0; i < spikes; i++) {
-        ctx.lineTo(cx + Math.cos(rot) * outerR, cy + Math.sin(rot) * outerR);
-        rot += step;
-        ctx.lineTo(cx + Math.cos(rot) * innerR, cy + Math.sin(rot) * innerR);
-        rot += step;
+    function drawStar(cx, cy, outR, inR) {
+      let rot = Math.PI * 1.5, step = Math.PI / 5;
+      ctx.beginPath(); ctx.moveTo(cx, cy - outR);
+      for (let i = 0; i < 5; i++) {
+        ctx.lineTo(cx + Math.cos(rot)*outR, cy + Math.sin(rot)*outR); rot += step;
+        ctx.lineTo(cx + Math.cos(rot)*inR, cy + Math.sin(rot)*inR); rot += step;
       }
-      ctx.closePath();
-      ctx.fillStyle = '#ffd43b';
-      ctx.shadowColor = '#ffd43b';
-      ctx.shadowBlur = 22;
-      ctx.moveTo(cx, cy - outerR);
-for (let i = 0; i < spikes; i++) {
-ctx.lineTo(cx + Math.cos(rot) * outerR, cy + Math.sin(rot) * outerR);
-rot += step;
-ctx.lineTo(cx + Math.cos(rot) * innerR, cy + Math.sin(rot) * innerR);
-rot += step;
-}
-ctx.closePath();
-ctx.fillStyle = '#ffd43b';
-ctx.shadowColor = '#ffd43b';
-ctx.shadowBlur = 22;
-ctx.fill();
-ctx.shadowBlur = 0;
-}
-function animate(time) {
-ctx.clearRect(0, 0, width, height);
-if (!isDragging) rotationY += autoSpeed;
-const fov = 460;
-const centerX = width / 2;
-const centerY = height / 2 + 12;
-const cos = Math.cos(rotationY);
-const sin = Math.sin(rotationY);
-ctx.fillStyle = 'rgba(255, 255, 255, 0.75)';
-snow.forEach(s => {
-s.y += s.speed;
-if (s.y > 350) s.y = -350;
-const scale = fov / (fov + s.z + 250);
-if (scale > 0) {
-ctx.beginPath();
-ctx.arc(centerX + s.x * scale, centerY + s.y * scale, s.size * scale, 0, Math.PI * 2);
-ctx.fill();
-}
-});
-const projected = particles.map(p => {
-const rx = p.x * cos - p.z * sin;
-const rz = p.z * cos + p.x * sin;
-const scale = fov / (fov + rz + 290);
-return {
-x2d: centerX + rx * scale,
-y2d: centerY + p.y * scale,
-z: rz,
-scale: scale,
-particle: p
-};
-}).sort((a, b) => b.z - a.z);
-projected.forEach(item => {
-if (item.scale <= 0) return;
-const p = item.particle;
-const pulse = p.glow ? (0.75 + 0.3 * Math.sin(time * 0.005 + p.blinkOffset)) : 1;
-ctx.beginPath();
-ctx.arc(item.x2d, item.y2d, p.size * item.scale * pulse, 0, Math.PI * 2);
-ctx.fillStyle = p.color;
-if (p.glow && item.z < 0) {
-ctx.shadowColor = p.color;
-ctx.shadowBlur = 8;
-} else {
-ctx.shadowBlur = 0;
-}
-ctx.fill();
-});
-ctx.shadowBlur = 0;
-const starScale = fov / (fov + 290);
-drawStar(centerX, centerY - 188 * starScale, 5, 17 * starScale, 8 * starScale);
-requestAnimationFrame(animate);
-}
-requestAnimationFrame(animate);
+      ctx.closePath(); ctx.fillStyle = '#ffd43b'; ctx.shadowColor = '#ffd43b'; ctx.shadowBlur = 22; ctx.fill(); ctx.shadowBlur = 0;
+    }
 
+    function animate(t) {
+      ctx.clearRect(0, 0, width, height);
+      if (!drag) rotY += 0.01;
+      const fov = 460, cx = width / 2, cy = height / 2 + 12, cos = Math.cos(rotY), sin = Math.sin(rotY);
+
+      ctx.fillStyle = 'rgba(255,255,255,0.75)';
+      snow.forEach(s => {
+        s.y += s.sp; if (s.y > 350) s.y = -350;
+        const sc = fov / (fov + s.z + 250);
+        if (sc > 0) { ctx.beginPath(); ctx.arc(cx + s.x*sc, cy + s.y*sc, s.sz*sc, 0, Math.PI*2); ctx.fill(); }
+      });
+
+      particles.map(p => {
+        const rx = p.x*cos - p.z*sin, rz = p.z*cos + p.x*sin, sc = fov / (fov + rz + 290);
+        return { x: cx + rx*sc, y: cy + p.y*sc, z: rz, sc, p };
+      }).sort((a, b) => b.z - a.z).forEach(it => {
+        if (it.sc <= 0) return;
+        const pulse = it.p.glow ? (0.75 + 0.3 * Math.sin(t*0.005 + it.p.off)) : 1;
+        ctx.beginPath(); ctx.arc(it.x, it.y, it.p.size * it.sc * pulse, 0, Math.PI*2);
+        ctx.fillStyle = it.p.color;
+        ctx.shadowColor = it.p.color; ctx.shadowBlur = (it.p.glow && it.z < 0) ? 8 : 0;
+        ctx.fill();
+      });
+      ctx.shadowBlur = 0;
+
+      const starSc = fov / (fov + 290);
+      drawStar(cx, cy - 188 * starSc, 17 * starSc, 8 * starSc);
+      requestAnimationFrame(animate);
+    }
+    requestAnimationFrame(animate);
+  </script>
+</body>
+</html>
