@@ -16,29 +16,32 @@
     canvas { display: block; cursor: grab; }
     canvas:active { cursor: grabbing; }
     .ui-top {
-      position: fixed; top: 16px; left: 0; right: 0;
+      position: fixed; top: 18px; left: 0; right: 0;
       text-align: center; pointer-events: none; z-index: 5;
     }
-    .ui-top h1 { font-size: 1.7rem; text-shadow: 0 0 18px rgba(255, 215, 100, 0.85); }
+    .ui-top h1 { font-size: 1.7rem; letter-spacing: 1px; text-shadow: 0 0 18px rgba(255, 215, 100, 0.85); }
     .ui-top p { font-size: 0.85rem; color: #cbd5e1; margin-top: 4px; }
     .btn-music {
-      position: fixed; top: 76px; left: 50%; transform: translateX(-50%);
+      position: fixed; top: 78px; left: 50%; transform: translateX(-50%);
       padding: 9px 18px; font-size: 0.88rem; font-weight: 600; color: #fff;
-      background: rgba(255, 255, 255, 0.18); border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.35);
       backdrop-filter: blur(6px); border-radius: 999px; cursor: pointer; z-index: 10;
       white-space: nowrap; transition: 0.2s;
     }
+    .btn-music:hover { background: rgba(255, 255, 255, 0.28); transform: translateX(-50%) scale(1.04); }
     .btn-music.playing {
       background: rgba(230, 57, 70, 0.85); border-color: #ff8fa3;
-      box-shadow: 0 0 15px rgba(230, 57, 70, 0.5);
+      box-shadow: 0 0 15px rgba(230, 57, 70, 0.55);
     }
     .btn-gift {
       position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%);
       padding: 12px 26px; font-size: 1rem; font-weight: 600; color: #fff;
       background: linear-gradient(135deg, #e63946, #ff758f);
       border: none; border-radius: 999px; cursor: pointer;
-      box-shadow: 0 6px 24px rgba(230, 57, 70, 0.55); z-index: 6; white-space: nowrap;
+      box-shadow: 0 6px 24px rgba(230, 57, 70, 0.55); z-index: 6;
+      white-space: nowrap; transition: 0.2s;
     }
+    .btn-gift:hover { transform: translateX(-50%) scale(1.06); }
     .card-overlay {
       position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72);
       display: none; align-items: center; justify-content: center; padding: 20px; z-index: 20;
@@ -55,7 +58,10 @@
       padding: 9px 22px; border: none; border-radius: 8px;
       background: #2b2d42; color: #fff; font-weight: 500; cursor: pointer;
     }
-    #yt-wrap { position: fixed; top: -300px; left: -300px; width: 200px; height: 200px; pointer-events: none; }
+    #yt-frame {
+      position: fixed; top: -400px; left: -400px;
+      width: 250px; height: 250px; border: none; pointer-events: none;
+    }
     @keyframes popIn { from { opacity: 0; transform: scale(0.85); } to { opacity: 1; transform: scale(1); } }
   </style>
 </head>
@@ -64,6 +70,7 @@
     <h1>Merry Christmas 🎄</h1>
     <p>Vuốt hoặc kéo chuột để xoay cây thông 3D</p>
   </div>
+
   <button class="btn-music" id="musicBtn" onclick="toggleMusic()">🎵 Bật nhạc: chờ chút...</button>
   <canvas id="scene"></canvas>
   <button class="btn-gift" onclick="openCard()">🎁 Mở lời chúc Giáng sinh</button>
@@ -80,49 +87,42 @@
     </div>
   </div>
 
-  <div id="yt-wrap"><div id="player"></div></div>
+  <iframe id="yt-frame" allow="autoplay; encrypted-media"></iframe>
 
-  <script src="https://youtube.com"></script>
   <script>
-    let player, isPlaying = false, isReady = false;
+    const ytFrame = document.getElementById('yt-frame');
     const musicBtn = document.getElementById('musicBtn');
+    const videoId = 'GczyPW3vbrc';
+    let isPlaying = false;
 
-    function onYouTubeIframeAPIReady() {
-      player = new YT.Player('player', {
-        height: '200', width: '200', videoId: 'GczyPW3vbrc',
-        playerVars: { autoplay: 0, loop: 1, playlist: 'GczyPW3vbrc', controls: 0, playsinline: 1 },
-        events: {
-          onReady: () => { isReady = true; },
-          onStateChange: (e) => {
-            if (e.data === 1) {
-              isPlaying = true;
-              musicBtn.textContent = '🔊 Đang phát: chờ chút...';
-              musicBtn.classList.add('playing');
-            } else if (e.data === 2 || e.data === 0) {
-              isPlaying = false;
-              musicBtn.textContent = '🎵 Bật nhạc: chờ chút...';
-              musicBtn.classList.remove('playing');
-            }
-          }
-        }
-      });
+    function startMusic() {
+      ytFrame.src = 'https://youtube.com' + videoId + '?autoplay=1&loop=1&playlist=' + videoId;
+      isPlaying = true;
+      musicBtn.textContent = '🔊 Đang phát: chờ chút...';
+      musicBtn.classList.add('playing');
+    }
+
+    function stopMusic() {
+      ytFrame.src = '';
+      isPlaying = false;
+      musicBtn.textContent = '🎵 Bật nhạc: chờ chút...';
+      musicBtn.classList.remove('playing');
     }
 
     function toggleMusic() {
-      if (!isReady || !player) { musicBtn.textContent = '⏳ Đang tải nhạc, bấm lại nhé...'; return; }
-      if (isPlaying) { player.pauseVideo(); }
-      else { player.unMute(); player.setVolume(100); player.playVideo(); }
+      isPlaying ? stopMusic() : startMusic();
     }
 
     function openCard() {
       document.getElementById('overlay').classList.add('show');
-      if (isReady && !isPlaying && player) { player.unMute(); player.setVolume(100); player.playVideo(); }
+      if (!isPlaying) startMusic();
     }
 
     const canvas = document.getElementById('scene'), ctx = canvas.getContext('2d');
     let width, height;
     function resize() { width = canvas.width = window.innerWidth; height = canvas.height = window.innerHeight; }
-    window.addEventListener('resize', resize); resize();
+    window.addEventListener('resize', resize);
+    resize();
 
     const particles = [], snow = [];
     const greens = ['#0f5132', '#198754', '#20c997', '#2b9348', '#55a630'];
