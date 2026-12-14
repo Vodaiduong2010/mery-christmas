@@ -21,7 +21,7 @@
 
     .ui-top {
       position: fixed;
-      top: 20px;
+      top: 18px;
       left: 0;
       right: 0;
       text-align: center;
@@ -29,7 +29,7 @@
       z-index: 5;
     }
     .ui-top h1 {
-      font-size: 1.75rem;
+      font-size: 1.7rem;
       letter-spacing: 1px;
       text-shadow: 0 0 18px rgba(255, 215, 100, 0.85);
     }
@@ -37,6 +37,32 @@
       font-size: 0.85rem;
       color: #cbd5e1;
       margin-top: 4px;
+    }
+
+    /* Nút bật/tắt nhạc góc trên bên phải */
+    .btn-music {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      padding: 8px 15px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #fff;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      backdrop-filter: blur(6px);
+      border-radius: 999px;
+      cursor: pointer;
+      z-index: 10;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .btn-music:hover {
+      background: rgba(255, 255, 255, 0.25);
+      transform: scale(1.04);
+    }
+    .btn-music.playing {
+      background: rgba(230, 57, 70, 0.75);
+      border-color: #ff758f;
     }
 
     .btn-gift {
@@ -91,6 +117,18 @@
       font-weight: 500;
       cursor: pointer;
     }
+
+    /* Ẩn khung video YouTube phát nhạc nền */
+    #yt-player-wrap {
+      position: fixed;
+      width: 1px;
+      height: 1px;
+      opacity: 0.01;
+      pointer-events: none;
+      bottom: 0;
+      left: 0;
+    }
+
     @keyframes popIn {
       from { opacity: 0; transform: scale(0.85); }
       to { opacity: 1; transform: scale(1); }
@@ -103,9 +141,11 @@
     <p>Vuốt hoặc kéo chuột để xoay cây thông 3D</p>
   </div>
 
+  <button class="btn-music" id="musicBtn" onclick="toggleMusic()">🎵 Bật nhạc: chờ chút...</button>
+
   <canvas id="scene"></canvas>
 
-  <button class="btn-gift" onclick="document.getElementById('overlay').classList.add('show')">
+  <button class="btn-gift" onclick="openCard()">
     🎁 Mở lời chúc Giáng sinh
   </button>
 
@@ -121,7 +161,61 @@
     </div>
   </div>
 
+  <div id="yt-player-wrap">
+    <div id="player"></div>
+  </div>
+
+  <!-- Tích hợp YouTube IFrame API phát bài "chờ chút..." - CONGB -->
+  <script src="https://youtube.com"></script>
   <script>
+    let player;
+    let isPlaying = false;
+    const musicBtn = document.getElementById('musicBtn');
+
+    function onYouTubeIframeAPIReady() {
+      player = new YT.Player('player', {
+        height: '1',
+        width: '1',
+        videoId: 'GczyPW3vbrc', // CONGB - chờ chút...
+        playerVars: {
+          autoplay: 0,
+          loop: 1,
+          playlist: 'GczyPW3vbrc',
+          controls: 0
+        },
+        events: {
+          onStateChange: function (event) {
+            if (event.data === YT.PlayerState.PLAYING) {
+              isPlaying = true;
+              musicBtn.textContent = '🔊 Đang phát: chờ chút...';
+              musicBtn.classList.add('playing');
+            } else if (event.data === YT.PlayerState.PAUSED) {
+              isPlaying = false;
+              musicBtn.textContent = '🎵 Bật nhạc: chờ chút...';
+              musicBtn.classList.remove('playing');
+            }
+          }
+        }
+      });
+    }
+
+    function toggleMusic() {
+      if (!player || typeof player.playVideo !== 'function') return;
+      if (isPlaying) {
+        player.pauseVideo();
+      } else {
+        player.playVideo();
+      }
+    }
+
+    function openCard() {
+      document.getElementById('overlay').classList.add('show');
+      if (!isPlaying && player && typeof player.playVideo === 'function') {
+        player.playVideo();
+      }
+    }
+
+    // --- CODE CÂY THÔNG NOEL 3D ---
     const canvas = document.getElementById('scene');
     const ctx = canvas.getContext('2d');
     let width, height;
@@ -138,7 +232,6 @@
     const greens = ['#0f5132', '#198754', '#20c997', '#2b9348', '#55a630'];
     const ornamentColors = ['#ff595e', '#ffca3a', '#4cc9f0', '#ff924c', '#ffffff'];
 
-    // 1. Tán lá cây thông 5 tầng rõ rệt
     const tiers = 5;
     for (let t = 0; t < tiers; t++) {
       const tierStart = t / tiers;
@@ -165,7 +258,6 @@
       }
     }
 
-    // 2. Dải ruy băng ánh sáng vàng xoắn ốc quanh tán cây
     const ribbonPoints = 320;
     for (let i = 0; i < ribbonPoints; i++) {
       const p = i / ribbonPoints;
@@ -184,7 +276,6 @@
       });
     }
 
-    // 3. Quả châu trang trí nhiều màu
     for (let i = 0; i < 85; i++) {
       const p = 0.1 + Math.random() * 0.88;
       const angle = Math.random() * Math.PI * 2;
@@ -202,7 +293,6 @@
       });
     }
 
-    // 4. Thân cây 3D
     for (let i = 0; i < 160; i++) {
       const angle = Math.random() * Math.PI * 2;
       const radius = Math.random() * 22;
@@ -218,7 +308,6 @@
       });
     }
 
-    // 5. Tuyết nền 3D
     for (let i = 0; i < 150; i++) {
       snow.push({
         x: (Math.random() - 0.5) * 900,
@@ -260,71 +349,3 @@
       ctx.fillStyle = '#ffd43b';
       ctx.shadowColor = '#ffd43b';
       ctx.shadowBlur = 22;
-      ctx.fill();
-      ctx.shadowBlur = 0;
-    }
-
-    function animate(time) {
-      ctx.clearRect(0, 0, width, height);
-      if (!isDragging) rotationY += autoSpeed;
-
-      const fov = 460;
-      const centerX = width / 2;
-      const centerY = height / 2 - 12;
-      const cos = Math.cos(rotationY);
-      const sin = Math.sin(rotationY);
-
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.75)';
-      snow.forEach(s => {
-        s.y += s.speed;
-        if (s.y > 350) s.y = -350;
-        const scale = fov / (fov + s.z + 250);
-        if (scale > 0) {
-          ctx.beginPath();
-          ctx.arc(centerX + s.x * scale, centerY + s.y * scale, s.size * scale, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      });
-
-      const projected = particles.map(p => {
-        const rx = p.x * cos - p.z * sin;
-        const rz = p.z * cos + p.x * sin;
-        const scale = fov / (fov + rz + 290);
-        return {
-          x2d: centerX + rx * scale,
-          y2d: centerY + p.y * scale,
-          z: rz,
-          scale: scale,
-          particle: p
-        };
-      }).sort((a, b) => b.z - a.z);
-
-      projected.forEach(item => {
-        if (item.scale <= 0) return;
-        const p = item.particle;
-        const pulse = p.glow ? (0.75 + 0.3 * Math.sin(time * 0.005 + p.blinkOffset)) : 1;
-
-        ctx.beginPath();
-        ctx.arc(item.x2d, item.y2d, p.size * item.scale * pulse, 0, Math.PI * 2);
-        ctx.fillStyle = p.color;
-
-        if (p.glow && item.z < 0) {
-          ctx.shadowColor = p.color;
-          ctx.shadowBlur = 8;
-        } else {
-          ctx.shadowBlur = 0;
-        }
-        ctx.fill();
-      });
-      ctx.shadowBlur = 0;
-
-      const starScale = fov / (fov + 290);
-      drawStar(centerX, centerY - 188 * starScale, 5, 17 * starScale, 8 * starScale);
-
-      requestAnimationFrame(animate);
-    }
-
-    requestAnimationFrame(animate);
-  </script>
-</body>
-</html>
